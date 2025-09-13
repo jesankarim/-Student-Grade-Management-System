@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Open Console to see output </h1>
+
+
+    <script>
+        // Array to store student data
+let students = [];
+
+// Function to calculate grade
+function calculateGrade(marks) {
+    if (marks >= 80) return 'A+';
+    else if (marks >= 70) return 'A';
+    else if (marks >= 60) return 'B';
+    else if (marks >= 50) return 'C';
+    else return 'F';
+}
+
+// Input Student Details
+function inputStudents() {
+    let count = parseInt(prompt("How many students do you want to enter?"));
+    for (let i = 0; i < count; i++) {
+        let name = prompt("Enter Student Name:");
+        let marks = parseFloat(prompt("Enter Marks:"));
+        let grade = calculateGrade(marks);
+        students.push({ name, marks, grade });
+    }
+}
+
+// Display all students
+function displayStudentList(list) {
+    console.log("Name\tMarks\tGrade");
+    for (let student of list) {
+        console.log(`${student.name}\t${student.marks}\t${student.grade}`);
+    }
+}
+
+// Delete student using anonymous function
+let deleteStudent = function(name) {
+    students = students.filter(student => student.name !== name);
+    console.log(`Student ${name} has been deleted.`);
+}
+
+// View details using switch-case
+function viewDetails() {
+    let choice = prompt(
+        "Choose an option:\n1 - All Students\n2 - First Position\n3 - Passed Students"
+    );
+    switch (choice) {
+        case '1':
+            displayStudentList(students);
+            break;
+        case '2':
+            if (students.length > 0) {
+                let topStudent = students.reduce((a, b) => a.marks > b.marks ? a : b);
+                console.log("First Position:");
+                console.log(`Name: ${topStudent.name}, Marks: ${topStudent.marks}, Grade: ${topStudent.grade}`);
+            }
+            break;
+        case '3':
+            let passed = students.filter(s => s.grade !== 'F');
+            displayStudentList(passed);
+            break;
+        default:
+            console.log("Invalid choice!");
+    }
+}
+
+// Total and average marks using while loop & arrow function
+let showTotalAndAverage = () => {
+    let total = 0, i = 0;
+    while (i < students.length) {
+        total += students[i].marks;
+        i++;
+    }
+    let average = students.length ? total / students.length : 0;
+    console.log(`Total Marks: ${total}, Average Marks: ${average.toFixed(2)}`);
+}
+
+// Display welcome message using do-while loop
+function welcomeMessage() {
+    let show = true;
+    do {
+        console.log("Welcome to the Student Management System!");
+        show = false;
+    } while (show);
+}
+
+
+welcomeMessage();
+inputStudents();
+viewDetails();
+showTotalAndAverage();
+
+
+
+    </script>
+</body>
+</html>
